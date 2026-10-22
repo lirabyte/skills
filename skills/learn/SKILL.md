@@ -35,7 +35,8 @@ Always a complete session, however it fired:
    - Language: português do Brasil, technical terms in English.
 4. **Recall quiz.** 2–3 open questions forcing retrieval of what was just derived ("por que X se comporta assim sob Y?"). One at a time, feedback after each.
 5. **Cheatsheet.** Compress the session into `cheatsheets/<slug>.md`, designed for a 30-second revisit. Format in [references/CHEATSHEET-FORMAT.md](./references/CHEATSHEET-FORMAT.md).
-6. **Profile update.** Record the topic, level and date; schedule the first review at +1d.
+6. **Anytype export (optional).** If `$LEARNING_HOME/anytype.json` exists, mirror the cheatsheet into the vault: `anytype` MCP tools when connected, otherwise the direct local HTTP API (Anytype desktop must be running — ask the user to open it if the API isn't answering). Search first — an existing object is updated, never duplicated. Any failure is reported in one line and skipped; the .md file remains the source of truth either way. Details in [references/ANYTYPE-EXPORT.md](./references/ANYTYPE-EXPORT.md).
+7. **Profile update.** Record the topic, level and date; schedule the first review at +1d.
 
 ## Sources
 
