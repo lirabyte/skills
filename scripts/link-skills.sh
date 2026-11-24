@@ -5,11 +5,12 @@ set -euo pipefail
 # each harness:
 #   - ~/.zcode/skills: ZCode
 #   - ~/.agents/skills: Agent Skills-compatible harnesses
+#   - ~/.claude/skills: Claude Code (official CLI) personal skills
 # Each entry is a symlink into this repo, so a `git pull` is all that's needed
 # to keep installed skills up to date. Re-run after adding/renaming skills.
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
-DESTS=("$HOME/.zcode/skills" "$HOME/.agents/skills")
+DESTS=("$HOME/.zcode/skills" "$HOME/.agents/skills" "$HOME/.claude/skills")
 
 names=()
 srcs=()
