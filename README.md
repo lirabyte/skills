@@ -12,13 +12,18 @@ Padrões e inspiração adaptados de [mattpocock/skills](https://github.com/matt
 | [rfc](skills/rfc/SKILL.md) | Escreve, revisa adversarialmente e evolui RFCs antes de designs não triviais — proposta com alternativas descartadas, veredito binário, extração de ADRs e disciplina de status (`draft/accepted/rejected/superseded`). | Automática (model-invoked) |
 | [learn](skills/learn/SKILL.md) | Sessão completa de ensino técnico que amplia conhecimento sobre qualquer assunto de tecnologia: recall espaçado na entrada, calibração, deep dive por primeiros princípios (deriva o conceito das primitivas, ex. containers via cgroups/namespaces), quiz de recall e cheatsheet persistente. Perfil leve portátil em `$LEARNING_HOME` (default `~/Projetos-pessoais/learning`); tema recorrente promove a workspace completo. Exportação opcional de cada cheatsheet para o Anytype — MCP `@anyproto/anytype-mcp` quando conectado, senão API local direta (`127.0.0.1:31009`, pede para abrir o app se fechado); config em `$LEARNING_HOME/anytype.json`. | Automática (model-invoked) |
 
+## Instruções Globais e Templates
+
+- [agents/AGENTS.md](agents/AGENTS.md) — instruções globais enxutas (~35 linhas), válidas para todos os projetos (idioma, Design Gate, anti-slop, Fresh-Evidence Gate, 3-Fix Breaker e `Rulings`). Linkado automaticamente por `./scripts/link-skills.sh` para `~/.agents/AGENTS.md`, `~/.claude/CLAUDE.md` e `~/.zcode/AGENTS.md`.
+- [templates/AGENTS.md](templates/AGENTS.md) — template por projeto (com snippets para C, Rust, TS/JS e Python) para copiar na raiz de cada repositório.
+
 ## Instalação
 
 ```bash
 ./scripts/link-skills.sh
 ```
 
-Cria symlinks de cada skill em `~/.zcode/skills` e `~/.agents/skills`. Reexecute depois de adicionar, remover ou renomear skills.
+Cria symlinks de cada skill em `~/.zcode/skills`, `~/.agents/skills` e `~/.claude/skills`, e do `AGENTS.md` global em `~/.zcode/AGENTS.md`, `~/.agents/AGENTS.md` e `~/.claude/CLAUDE.md`. Reexecute depois de adicionar, remover ou renomear skills.
 
 ## Convenções
 
