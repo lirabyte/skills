@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitetura de Workflow com Agentes de IA — Guia Visual</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121933;
+      --surface-2: #182244;
+      --border: #283563;
+      --text: #e8edf9;
+      --muted: #9aa7c7;
+      --accent: #6c8cff;
+      --accent-soft: rgba(108, 140, 255, 0.14);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.14);
+      --cyan: #22d3ee;
+      --cyan-soft: rgba(34, 211, 238, 0.14);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    [data-theme="light"] {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-2: #eef2fb;
+      --border: #d5def2;
+      --text: #141c33;
+      --muted: #526082;
+      --accent: #3b5bdb;
+      --accent-soft: rgba(59, 91, 219, 0.10);
+      --green: #0d9488;
+      --green-soft: rgba(13, 148, 136, 0.10);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.10);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.10);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.10);
+      --cyan: #0891b2;
+      --cyan-soft: rgba(8, 145, 178, 0.10);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav a, .theme-btn {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav a:hover, .theme-btn:hover {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    header.hero {
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 780px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    section {
+      margin-top: 44px;
+      scroll-margin-top: 84px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 0 0 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .diagram-wrap {
+      overflow-x: auto;
+      padding: 16px;
+    }
+
+    .diagram-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 820px;
+      height: auto;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .callout {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 0.92rem;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .level-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .level-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .l1 .level-badge { background: var(--green-soft); color: var(--green); }
+    .l2 .level-badge { background: var(--cyan-soft); color: var(--cyan); }
+    .l3 .level-badge { background: var(--purple-soft); color: var(--purple); }
+    .l4 .level-badge { background: var(--amber-soft); color: var(--amber); }
+
+    .level-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .level-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .level-card ul {
+      margin: 4px 0 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .level-card li {
+      margin-bottom: 6px;
+    }
+
+    code {
+      font-family: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+      font-size: 0.84em;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .check-item input {
+      margin-top: 4px;
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .check-item.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+    }
+
+    .checklist-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .reset-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    footer {
+      margin-top: 56px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Workflow com Agentes de IA</span>
+      </div>
+      <nav class="nav">
+        <a href="#arquitetura">Arquitetura</a>
+        <a href="#ciclo">Ciclo de Vida</a>
+        <a href="#adocao">Como Começar</a>
+        <a href="#skills">Skills Táticas</a>
+        <a href="#checklist">Checklist</a>
+        <button class="theme-btn" id="themeToggle" type="button">Alternar tema</button>
+      </nav>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <span class="eyebrow">Guia Visual • my-skills + ai-jail + ai-memory</span>
+      <h1>Como funciona a orquestração de agentes, skills, guardrails e gates</h1>
+      <p class="subtitle">
+        Um mapa claro de como cada camada se encaixa no dia a dia de desenvolvimento — e um plano progressivo em 4 níveis para começar a aplicar isso no seu notebook sem over-engineering.
+      </p>
+    </header>
+
+    <!-- SEÇÃO 1: ARQUITETURA -->
+    <section id="arquitetura">
+      <h2>1. Visão Macro: As 6 Camadas em Ação</h2>
+      <p class="section-desc">
+        Você atua nos pontos de maior alavancagem (design na entrada e aprovação na saída). Todo o trabalho pesado acontece dentro de uma caixa isolada (<strong>ai-jail</strong>), usando playbooks sob demanda (<strong>my-skills</strong>) e persistindo contexto entre sessões (<strong>ai-memory</strong>).
+      </p>
+
+      <div class="card diagram-wrap">
+        <svg viewBox="0 0 1100 665" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama da arquitetura de workflow com agentes de IA">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c93c4"/>
+            </marker>
+            <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+            </marker>
+            <marker id="arr-rose" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb7185"/>
+            </marker>
+            <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+            </marker>
+            <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#22d3ee"/>
+            </marker>
+          </defs>
+
+          <!-- HUMANO -->
+          <rect x="340" y="14" width="420" height="54" rx="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <text x="550" y="37" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="700">VOCÊ (HUMANO)</text>
+          <text x="550" y="56" text-anchor="middle" fill="var(--muted)" font-size="12">Define objetivo • Aprova Design / ADR • Revisa Rulings e Push</text>
+
+          <!-- WORKFLOW CONTAINER -->
+          <rect x="252" y="96" width="596" height="432" rx="16" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="272" y="119" fill="var(--muted)" font-size="11" font-weight="700" letter-spacing="1.2">WORKFLOW (ESTEIRA PONTA A PONTA)</text>
+
+          <!-- DESIGN GATE -->
+          <rect x="355" y="132" width="390" height="48" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8"/>
+          <text x="550" y="153" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="700">DESIGN GATE: grill-me + RFC / ADR</text>
+          <text x="550" y="170" text-anchor="middle" fill="var(--muted)" font-size="11.5">Crava portas de 1 via (segurança, contratos, invariantes)</text>
+
+          <!-- ORQUESTRADOR -->
+          <rect x="340" y="206" width="420" height="50" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+          <text x="550" y="227" text-anchor="middle" fill="var(--text)" font-size="14" font-weight="700">AGENTE ORQUESTRADOR (Principal)</text>
+          <text x="550" y="245" text-anchor="middle" fill="var(--muted)" font-size="11.5">Planeja fases • Delega fatias • Consolida diffs e decisões</text>
+
+          <!-- SUBAGENTES -->
+          <rect x="272" y="284" width="174" height="62" rx="10" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4"/>
+          <text x="359" y="308" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Pesquisador</text>
+          <text x="359" y="325" text-anchor="middle" fill="var(--muted)" font-size="11">Read-only • Explora</text>
+          <text x="359" y="339" text-anchor="middle" fill="var(--muted)" font-size="11">codebase sem poluir</text>
+
+          <rect x="463" y="284" width="174" height="62" rx="10" fill="var(--surface)" stroke="var(--green)" stroke-width="1.6"/>
+          <text x="550" y="308" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Executor / Coder</text>
+          <text x="550" y="325" text-anchor="middle" fill="var(--muted)" font-size="11">Escreve código +</text>
+          <text x="550" y="339" text-anchor="middle" fill="var(--muted)" font-size="11">testes de regressão</text>
+
+          <rect x="654" y="284" width="174" height="62" rx="10" fill="var(--surface)" stroke="var(--purple)" stroke-width="1.6"/>
+          <text x="741" y="308" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Revisor (Oracle)</text>
+          <text x="741" y="325" text-anchor="middle" fill="var(--muted)" font-size="11">Contexto limpo • Só</text>
+          <text x="741" y="339" text-anchor="middle" fill="var(--muted)" font-size="11">lê diff e arquivos</text>
+
+          <!-- GATES INTERNOS -->
+          <rect x="292" y="378" width="244" height="52" rx="10" fill="var(--green-soft)" stroke="var(--green)" stroke-width="1.6"/>
+          <text x="414" y="400" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">FRESH-EVIDENCE GATE</text>
+          <text x="414" y="418" text-anchor="middle" fill="var(--muted)" font-size="11">Testes + lint reais na árvore atual</text>
+
+          <rect x="564" y="378" width="244" height="52" rx="10" fill="var(--rose-soft)" stroke="var(--rose)" stroke-width="1.6"/>
+          <text x="686" y="400" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">CIRCUIT BREAKER (3x)</text>
+          <text x="686" y="418" text-anchor="middle" fill="var(--muted)" font-size="11">3 falhas no mesmo bug? Para e escala</text>
+
+          <!-- SAÍDA / HUMAN GATE -->
+          <rect x="335" y="458" width="430" height="52" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="1.8"/>
+          <text x="550" y="480" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="700">HUMAN GATE: Resumo + Ledger de Rulings</text>
+          <text x="550" y="498" text-anchor="middle" fill="var(--muted)" font-size="11.5">Decisões autônomas visíveis • Aprovação para push / release</text>
+
+          <!-- COLUNA ESQUERDA: SKILLS -->
+          <rect x="16" y="96" width="212" height="432" rx="16" fill="var(--surface-2)" stroke="var(--purple)" stroke-width="1.5"/>
+          <text x="122" y="120" text-anchor="middle" fill="var(--purple)" font-size="11.5" font-weight="700" letter-spacing="1">SKILLS (SOB DEMANDA)</text>
+          <text x="122" y="136" text-anchor="middle" fill="var(--muted)" font-size="11">my-skills (symlink)</text>
+
+          <rect x="32" y="156" width="180" height="62" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="122" y="180" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">grill-me / rfc</text>
+          <text x="122" y="198" text-anchor="middle" fill="var(--muted)" font-size="11">Design e ADRs</text>
+
+          <rect x="32" y="236" width="180" height="62" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="122" y="260" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">tdd / verification</text>
+          <text x="122" y="278" text-anchor="middle" fill="var(--muted)" font-size="11">Testes de regressão</text>
+
+          <rect x="32" y="316" width="180" height="62" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="122" y="340" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">simplify / refactor</text>
+          <text x="122" y="358" text-anchor="middle" fill="var(--muted)" font-size="11">Anti-slop e clareza</text>
+
+          <rect x="32" y="396" width="180" height="62" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="122" y="420" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">code-review / bugs</text>
+          <text x="122" y="438" text-anchor="middle" fill="var(--muted)" font-size="11">Revisão e diagnóstico</text>
+
+          <text x="122" y="495" text-anchor="middle" fill="var(--muted)" font-size="10.5">Carregadas só quando</text>
+          <text x="122" y="510" text-anchor="middle" fill="var(--muted)" font-size="10.5">o gatilho dispara</text>
+
+          <!-- COLUNA DIREITA: AI-MEMORY -->
+          <rect x="872" y="96" width="212" height="432" rx="16" fill="var(--surface-2)" stroke="var(--cyan)" stroke-width="1.5"/>
+          <text x="978" y="120" text-anchor="middle" fill="var(--cyan)" font-size="11.5" font-weight="700" letter-spacing="1">MEMÓRIA PERSISTENTE</text>
+          <text x="978" y="136" text-anchor="middle" fill="var(--muted)" font-size="11">ai-memory (127.0.0.1:49374)</text>
+
+          <rect x="888" y="156" width="180" height="62" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="978" y="180" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Wiki Markdown (Git)</text>
+          <text x="978" y="198" text-anchor="middle" fill="var(--muted)" font-size="11">Source of truth legível</text>
+
+          <rect x="888" y="236" width="180" height="62" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="978" y="260" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Índice SQLite</text>
+          <text x="978" y="278" text-anchor="middle" fill="var(--muted)" font-size="11">FTS5 + Entidades + Grafo</text>
+
+          <rect x="888" y="316" width="180" height="62" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="978" y="340" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Handoffs Cross-Agent</text>
+          <text x="978" y="358" text-anchor="middle" fill="var(--muted)" font-size="11">Claude ⇄ Codex ⇄ Agy</text>
+
+          <rect x="888" y="396" width="180" height="62" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="978" y="420" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Captura por Hooks</text>
+          <text x="978" y="438" text-anchor="middle" fill="var(--muted)" font-size="11">Zero-LLM por padrão</text>
+
+          <text x="978" y="495" text-anchor="middle" fill="var(--muted)" font-size="10.5">Fecha o notebook e volta</text>
+          <text x="978" y="510" text-anchor="middle" fill="var(--muted)" font-size="10.5">com ai-memory continue</text>
+
+          <!-- BARRA INFERIOR: AI-JAIL -->
+          <rect x="16" y="554" width="1068" height="96" rx="16" fill="var(--surface-2)" stroke="var(--rose)" stroke-width="1.6"/>
+          <text x="38" y="580" fill="var(--rose)" font-size="12" font-weight="700" letter-spacing="1">HARD GUARDRAILS — ai-jail (SANDBOX DE SISTEMA OPERACIONAL PARA YOLO MODE SEGURO)</text>
+
+          <rect x="38" y="594" width="326" height="40" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="201" y="619" text-anchor="middle" fill="var(--text)" font-size="12">HOME privado (tmpfs) + .env mascarado</text>
+
+          <rect x="387" y="594" width="326" height="40" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="550" y="619" text-anchor="middle" fill="var(--text)" font-size="12">Rede filtrada por allowlist (--allow-host)</text>
+
+          <rect x="736" y="594" width="326" height="40" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="899" y="619" text-anchor="middle" fill="var(--text)" font-size="12">.git/hooks protegido + rlimits + porta 49374</text>
+
+          <!-- SETAS PRINCIPAIS -->
+          <line x1="550" y1="68" x2="550" y2="128" stroke="#7c93c4" stroke-width="2" marker-end="url(#arr)"/>
+          <line x1="550" y1="180" x2="550" y2="202" stroke="#7c93c4" stroke-width="2" marker-end="url(#arr)"/>
+
+          <!-- Orquestrador -> Subagentes -->
+          <path d="M 450 256 L 450 270 L 359 270 L 359 280" fill="none" stroke="#7c93c4" stroke-width="1.8" marker-end="url(#arr)"/>
+          <line x1="550" y1="256" x2="550" y2="280" stroke="#7c93c4" stroke-width="1.8" marker-end="url(#arr)"/>
+          <path d="M 650 256 L 650 270 L 741 270 L 741 280" fill="none" stroke="#7c93c4" stroke-width="1.8" marker-end="url(#arr)"/>
+
+          <!-- Executor -> Fresh Evidence & Breaker -->
+          <path d="M 510 346 L 510 362 L 414 362 L 414 374" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-green)"/>
+          <path d="M 590 346 L 590 362 L 686 362 L 686 374" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-rose)"/>
+
+          <!-- Fresh Evidence -> Human Gate -->
+          <path d="M 414 430 L 414 445 L 490 445 L 490 454" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#arr-green)"/>
+          <!-- Breaker -> Human Gate (escala) -->
+          <path d="M 686 430 L 686 445 L 610 445 L 610 454" fill="none" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-rose)"/>
+
+          <!-- Conectores laterais -->
+          <line x1="228" y1="230" x2="252" y2="230" stroke="#a78bfa" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arr-purple)"/>
+          <line x1="848" y1="230" x2="872" y2="230" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#arr-cyan)" marker-end="url(#arr-cyan)"/>
+        </svg>
+
+        <div class="legend">
+          <div class="legend-item"><span class="swatch" style="background: var(--accent)"></span> Orquestração &amp; Humano</div>
+          <div class="legend-item"><span class="swatch" style="background: var(--amber)"></span> Gates de Decisão</div>
+          <div class="legend-item"><span class="swatch" style="background: var(--green)"></span> Execução &amp; Evidência Real</div>
+          <div class="legend-item"><span class="swatch" style="background: var(--purple)"></span> Skills &amp; Revisão Independente</div>
+          <div class="legend-item"><span class="swatch" style="background: var(--cyan)"></span> Memória Persistente</div>
+          <div class="legend-item"><span class="swatch" style="background: var(--rose)"></span> Guardrails &amp; Circuit Breaker</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Resumo em uma frase:</strong> <em>Skills</em> ensinam como fazer bem; <em>Guardrails</em> impedem acidentes mesmo se o modelo errar; <em>Gates</em> decidem quando o trabalho avança ou para; e a <em>Orquestração</em> separa quem pesquisa, quem codifica e quem revisa.
+      </div>
+    </section>
+
+    <!-- SEÇÃO 2: CICLO DE VIDA -->
+    <section id="ciclo">
+      <h2>2. Ciclo de Vida de uma Feature Real (Do Start ao Push)</h2>
+      <p class="section-desc">
+        Na prática, os agentes <strong>não ficam inventando melhorias 24/7</strong>. Você dá um start intencional, eles executam dentro de um escopo fechado e param no próximo gate.
+      </p>
+
+      <div class="card diagram-wrap">
+        <svg viewBox="0 0 1100 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ciclo de vida em 4 fases de uma tarefa com agentes">
+          <defs>
+            <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c93c4"/>
+            </marker>
+          </defs>
+
+          <!-- FASE 1 -->
+          <rect x="16" y="24" width="246" height="236" rx="14" fill="var(--surface-2)" stroke="var(--amber)" stroke-width="1.8"/>
+          <rect x="32" y="40" width="94" height="24" rx="12" fill="var(--amber-soft)"/>
+          <text x="79" y="56" text-anchor="middle" fill="var(--amber)" font-size="11" font-weight="700">FASE 1 • VOCÊ</text>
+          <text x="32" y="92" fill="var(--text)" font-size="15" font-weight="700">Start &amp; Design Gate</text>
+          <text x="32" y="118" fill="var(--muted)" font-size="12">• Você dispara a tarefa</text>
+          <text x="32" y="140" fill="var(--muted)" font-size="12">• ai-memory traz o contexto</text>
+          <text x="32" y="162" fill="var(--muted)" font-size="12">• grill-me caça portas de 1 via</text>
+          <text x="32" y="184" fill="var(--muted)" font-size="12">• rfc + ADR cravam invariantes</text>
+          <rect x="32" y="206" width="214" height="36" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="139" y="229" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">Saída: Plano aprovado por você</text>
+
+          <!-- SETA 1->2 -->
+          <line x1="262" y1="142" x2="288" y2="142" stroke="#7c93c4" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <!-- FASE 2 -->
+          <rect x="292" y="24" width="246" height="236" rx="14" fill="var(--surface-2)" stroke="var(--green)" stroke-width="1.8"/>
+          <rect x="308" y="40" width="128" height="24" rx="12" fill="var(--green-soft)"/>
+          <text x="372" y="56" text-anchor="middle" fill="var(--green)" font-size="11" font-weight="700">FASE 2 • AUTÔNOMA</text>
+          <text x="308" y="92" fill="var(--text)" font-size="15" font-weight="700">Execução no Sandbox</text>
+          <text x="308" y="118" fill="var(--muted)" font-size="12">• Roda em YOLO no ai-jail</text>
+          <text x="308" y="140" fill="var(--muted)" font-size="12">• Implementa 1 fase por vez</text>
+          <text x="308" y="162" fill="var(--muted)" font-size="12">• Cria teste de regressão</text>
+          <text x="308" y="184" fill="var(--muted)" font-size="12">• Roda lint + suite real</text>
+          <rect x="308" y="206" width="214" height="36" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="415" y="229" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">Saída: Fresh Evidence verde</text>
+
+          <!-- SETA 2->3 -->
+          <line x1="538" y1="142" x2="564" y2="142" stroke="#7c93c4" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <!-- FASE 3 -->
+          <rect x="568" y="24" width="246" height="236" rx="14" fill="var(--surface-2)" stroke="var(--purple)" stroke-width="1.8"/>
+          <rect x="584" y="40" width="122" height="24" rx="12" fill="var(--purple-soft)"/>
+          <text x="645" y="56" text-anchor="middle" fill="var(--purple)" font-size="11" font-weight="700">FASE 3 • REVISOR</text>
+          <text x="584" y="92" fill="var(--text)" font-size="15" font-weight="700">Revisão &amp; Breaker</text>
+          <text x="584" y="118" fill="var(--muted)" font-size="12">• Subagente lê só diff/arquivos</text>
+          <text x="584" y="140" fill="var(--muted)" font-size="12">• Caça slop, bugs e bordas</text>
+          <text x="584" y="162" fill="var(--muted)" font-size="12">• 1 passada de correção</text>
+          <text x="584" y="184" fill="var(--muted)" font-size="12">• Falhou 3x? Para e escala</text>
+          <rect x="584" y="206" width="214" height="36" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="691" y="229" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">Saída: Commit focado e limpo</text>
+
+          <!-- SETA 3->4 -->
+          <line x1="814" y1="142" x2="840" y2="142" stroke="#7c93c4" stroke-width="2" marker-end="url(#arr2)"/>
+
+          <!-- FASE 4 -->
+          <rect x="844" y="24" width="240" height="236" rx="14" fill="var(--surface-2)" stroke="var(--cyan)" stroke-width="1.8"/>
+          <rect x="860" y="40" width="114" height="24" rx="12" fill="var(--cyan-soft)"/>
+          <text x="917" y="56" text-anchor="middle" fill="var(--cyan)" font-size="11" font-weight="700">FASE 4 • FECHO</text>
+          <text x="860" y="92" fill="var(--text)" font-size="15" font-weight="700">Human Gate &amp; Memória</text>
+          <text x="860" y="118" fill="var(--muted)" font-size="12">• Você lê o Ledger de Rulings</text>
+          <text x="860" y="140" fill="var(--muted)" font-size="12">• Valida diffs críticos</text>
+          <text x="860" y="162" fill="var(--muted)" font-size="12">• Autoriza git push / release</text>
+          <text x="860" y="184" fill="var(--muted)" font-size="12">• ai-memory consolida a sessão</text>
+          <rect x="860" y="206" width="208" height="36" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="964" y="229" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="600">Saída: Conhecimento salvo</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 3: COMO COMEÇAR -->
+    <section id="adocao">
+      <h2>3. Como Começar no Seu Desenvolvimento Real (4 Níveis)</h2>
+      <p class="section-desc">
+        Não tente montar tudo no Dia 1. Suba de nível só quando o anterior já estiver natural no seu dia a dia no notebook.
+      </p>
+
+      <div class="levels-grid">
+        <article class="level-card l1">
+          <span class="level-badge">Nível 1 • Hoje</span>
+          <h3>Fundação sem instalação</h3>
+          <p>Cria disciplina antes e depois do código usando o que você já tem.</p>
+          <ul>
+            <li>Crie um <code>AGENTS.md</code> curto (30–50 linhas) na raiz do projeto atual com comandos de teste/lint e regras de 1 via.</li>
+            <li>Use <code>grill-me</code> → <code>rfc</code>/ADR em toda feature média/grande.</li>
+            <li>Aplique <strong>Fresh Evidence</strong> (nunca aceitar "pronto" sem teste real) e <strong>3-Fix Breaker</strong>.</li>
+          </ul>
+        </article>
+
+        <article class="level-card l2">
+          <span class="level-badge">Nível 2 • Semana 2</span>
+          <h3>Segurança e Memória</h3>
+          <p>Remove a fricção de clicar "Allow" e resolve perda de contexto no notebook.</p>
+          <ul>
+            <li>Instale <code>ai-jail</code> (+ <code>bubblewrap</code>), mascare <code>.env*</code> e ative <code>--protect-git-metadata</code>.</li>
+            <li>Instale <code>ai-memory</code> (zero-LLM, <code>systemd --user</code>) e rode <code>ai-memory setup</code>.</li>
+            <li>Trabalhe com <code>ai-memory run</code> e retome depois com <code>ai-memory continue</code>.</li>
+          </ul>
+        </article>
+
+        <article class="level-card l3">
+          <span class="level-badge">Nível 3 • Semana 3+</span>
+          <h3>Skills Táticas</h3>
+          <p>Adicione 1 skill por vez no <code>my-skills</code> conforme a dor aparecer.</p>
+          <ul>
+            <li><code>simplify</code> / <code>post-refactor</code> (anti-slop e clareza).</li>
+            <li><code>tdd</code> / <code>verification</code> (teste de regressão obrigatório).</li>
+            <li><code>diagnosing-bugs</code> (hipóteses + breaker de 3 tentativas).</li>
+            <li><code>code-review</code> (revisor independente sem viés).</li>
+          </ul>
+        </article>
+
+        <article class="level-card l4">
+          <span class="level-badge">Nível 4 • Sob Demanda</span>
+          <h3>Orquestração &amp; Paralelo</h3>
+          <p>Só quando a tarefa for grande o bastante para pagar o custo de coordenação.</p>
+          <ul>
+            <li>Arquivo de progresso por fases com tabela de conflitos e ledger de <code>Ruling:</code>.</li>
+            <li>Subagentes separados (Pesquisador vs Executor vs Revisor).</li>
+            <li>2–3 tarefas independentes em <code>git worktree</code> paralelos, cada um no seu <code>ai-jail</code>.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 4: TABELA DE DECISÃO -->
+    <section id="skills">
+      <h2>4. Regra de Ouro: O que Vai Onde?</h2>
+      <p class="section-desc">
+        Para não transformar ADRs em romances nem entupir o contexto do agente com regras irrelevantes:
+      </p>
+
+      <div class="card" style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo de Informação</th>
+              <th>Onde Guardar</th>
+              <th>Exemplo Concreto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Padrão permanente do projeto</strong></td>
+              <td><code>AGENTS.md</code> / <code>CLAUDE.md</code></td>
+              <td>"Nunca guardar tokens em localStorage", comandos de teste/lint, estilo de erro.</td>
+            </tr>
+            <tr>
+              <td><strong>Decisão de porta de 1 via (alto impacto)</strong></td>
+              <td><strong>ADR</strong> (curta e durável)</td>
+              <td>"Auth web usa cookie <code>HttpOnly</code> + <code>SameSite=Lax</code>, não localStorage, porque..."</td>
+            </tr>
+            <tr>
+              <td><strong>Recorte de uma entrega específica</strong></td>
+              <td><strong>RFC / Plano de Fase</strong></td>
+              <td>Fases da migração, arquivos tocados, critérios de aceite e testes esperados.</td>
+            </tr>
+            <tr>
+              <td><strong>Como executar um processo bem</strong></td>
+              <td><strong>Skill</strong> (<code>my-skills</code>)</td>
+              <td><code>grill-me</code>, <code>rfc</code>, <code>simplify</code>, <code>code-review</code>, <code>diagnosing-bugs</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Detalhe de porta de 2 vias (fácil trocar)</strong></td>
+              <td><strong>Deixar com o agente</strong></td>
+              <td>Estrutura interna de helpers privados dentro de um módulo já delimitado.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 5: CHECKLIST INTERATIVO -->
+    <section id="checklist">
+      <h2>5. Checklist Prático para a Próxima Tarefa Real</h2>
+      <p class="section-desc">
+        Pode ir marcando conforme aplicar — o navegador salva o estado automaticamente.
+      </p>
+
+      <div class="card">
+        <div class="checklist" id="checklistContainer">
+          <label class="check-item">
+            <input type="checkbox" data-id="c1" />
+            <span>Criar um <code>AGENTS.md</code> de 30–50 linhas no projeto em que estou trabalhando hoje (comandos de teste/lint + regras de 1 via).</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="c2" />
+            <span>Na próxima feature média/grande, rodar <code>grill-me</code> → <code>rfc</code>/ADR antes de deixar o agente escrever código.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="c3" />
+            <span>Exigir <strong>Fresh Evidence</strong> (output real de teste + lint na árvore final) antes de aceitar qualquer tarefa como pronta.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="c4" />
+            <span>Aplicar o <strong>3-Fix Breaker</strong>: se falhou 3 vezes no mesmo bug, parar e reavaliar a premissa/arquitetura.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="c5" />
+            <span>Testar <code>ai-jail</code> em 1 projeto real (com <code>.env*</code> mascarado) para experimentar YOLO mode sem medo.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="c6" />
+            <span>Instalar <code>ai-memory</code> em modo zero-LLM e testar <code>ai-memory run</code> / <code>ai-memory continue</code> no notebook.</span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" data-id="c7" />
+            <span>Ao fim da sessão, transformar qualquer decisão surpreendente do agente em regra no <code>AGENTS.md</code> ou em ADR.</span>
+          </label>
+        </div>
+
+        <div class="checklist-footer">
+          <span id="progressText">0 de 7 concluídos</span>
+          <button class="reset-btn" id="resetChecklist" type="button">Limpar marcações</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Gerado a partir do estudo de <code>my-skills</code>, <code>ai-jail</code>, <code>ai-memory</code> e <code>akita-skills</code> • 100% offline.
+    </footer>
+  </main>
+
+  <script>
+    // Tema claro / escuro
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('wf-guide-theme');
+    if (savedTheme) root.setAttribute('data-theme', savedTheme);
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('wf-guide-theme', next);
+    });
+
+    // Checklist persistente
+    const STORAGE_KEY = 'wf-guide-checklist-v1';
+    const checkboxes = Array.from(document.querySelectorAll('#checklistContainer input[type="checkbox"]'));
+    const progressText = document.getElementById('progressText');
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+
+    function renderProgress() {
+      const done = checkboxes.filter(cb => cb.checked).length;
+      progressText.textContent = `${done} de ${checkboxes.length} concluídos`;
+      checkboxes.forEach(cb => cb.closest('.check-item').classList.toggle('done', cb.checked));
+    }
+
+    const state = loadState();
+    checkboxes.forEach(cb => {
+      cb.checked = Boolean(state[cb.dataset.id]);
+      cb.addEventListener('change', () => {
+        const next = loadState();
+        next[cb.dataset.id] = cb.checked;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        renderProgress();
+      });
+    });
+
+    document.getElementById('resetChecklist').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      checkboxes.forEach(cb => cb.checked = false);
+      renderProgress();
+    });
+
+    renderProgress();
+  </script>
+</body>
+</html>
