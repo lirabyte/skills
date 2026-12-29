@@ -52,3 +52,20 @@ if [ -f "$GLOBAL_AGENTS" ]; then
     echo "linked AGENTS.md -> $GLOBAL_AGENTS ($target)"
   done
 fi
+
+if [ -d "$REPO/subagents" ]; then
+  SUBAGENT_DESTS=("$HOME/.claude/agents" "$HOME/.agents/agents")
+  while IFS= read -r -d '' agent_md; do
+    name="$(basename "$agent_md")"
+    for DEST in "${SUBAGENT_DESTS[@]}"; do
+      mkdir -p "$DEST"
+      target="$DEST/$name"
+      if [ -e "$target" ] && [ ! -L "$target" ]; then
+        echo "warning: $target exists and is not a symlink into this repo; skipping (remove it and re-run to link)" >&2
+        continue
+      fi
+      ln -sfn "$agent_md" "$target"
+      echo "linked subagent $name -> $agent_md ($DEST)"
+    done
+  done < <(find "$REPO/subagents" -maxdepth 1 -name '*.md' -print0)
+fi
