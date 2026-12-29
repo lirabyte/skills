@@ -11,6 +11,10 @@ Padrões e inspiração adaptados de [mattpocock/skills](https://github.com/matt
 | [grill-me](skills/grill-me/SKILL.md) | Entrevista implacável em rodadas que afia decisões de arquitetura e regras de negócio antes do código ser escrito. Dispara sozinha nos momentos decisivos; stateless, sinaliza ADR no fim. | Automática (model-invoked) |
 | [rfc](skills/rfc/SKILL.md) | Escreve, revisa adversarialmente e evolui RFCs antes de designs não triviais — proposta com alternativas descartadas, veredito binário, extração de ADRs e disciplina de status (`draft/accepted/rejected/superseded`). | Automática (model-invoked) |
 | [learn](skills/learn/SKILL.md) | Sessão completa de ensino técnico que amplia conhecimento sobre qualquer assunto de tecnologia: recall espaçado na entrada, calibração, deep dive por primeiros princípios (deriva o conceito das primitivas, ex. containers via cgroups/namespaces), quiz de recall e cheatsheet persistente. Perfil leve portátil em `$LEARNING_HOME` (default `~/Projetos-pessoais/learning`); tema recorrente promove a workspace completo. Exportação opcional de cada cheatsheet para o Anytype — MCP `@anyproto/anytype-mcp` quando conectado, senão API local direta (`127.0.0.1:31009`, pede para abrir o app se fechado); config em `$LEARNING_HOME/anytype.json`. | Automática (model-invoked) |
+| [code-review](skills/code-review/SKILL.md) | Revisão focada e pós-refactor sobre diff ou range de commits: roda gate local (Fresh Evidence), delega olhos frescos ao subagente `reviewer` e classifica achados (`BLOCKING`/`SHOULD-FIX`/`NIT`). Somente leitura por padrão. | Automática (model-invoked) |
+| [simplify](skills/simplify/SKILL.md) | Simplifica código preservando comportamento exato — reduz aninhamento, mistura de abstrações, violações de CQS, nomes vagos e *slop*, validando cada passo com os testes existentes. | Automática (model-invoked) |
+| [codebase-design](skills/codebase-design/SKILL.md) | Identifica atrito arquitetural e propõe aprofundamento de módulos (*deep modules*, *seams*, *deletion test*) respeitando ADRs existentes e integrando com `grill-me` e `rfc`. | Automática (model-invoked) |
+| [reflect](skills/reflect/SKILL.md) | Revisa sessões e fricções repetidas para sugerir a menor melhoria útil (`AGENTS.md`, ajuste em skill, nova skill ou nada). Conservadora e baseada em evidência. | Manual (`/reflect`) |
 
 ## Instruções Globais, Subagentes e Templates
 
@@ -35,6 +39,6 @@ Cria symlinks de cada skill em `~/.zcode/skills`, `~/.agents/skills` e `~/.claud
 
 ## Roadmap
 
-Próxima leva, vinda do repo de referência: `domain-modeling`, `codebase-design`, `code-review`, `tdd`. Depois: `diagnosing-bugs`, `wait-what`, `handoff`, `research`.
+Próxima leva, vinda do repo de referência e do estudo do `akita-skills`: `domain-modeling`, `tdd` (+ `verification-planning`), `security-audit`. Depois: `diagnosing-bugs`, `wait-what`, `handoff`, `research`.
 
 Pipeline de decisão acordado (2026-10-06): `grill-me` elicita → `rfc` materializa a proposta → revisão adversarial → ADRs destilam o que é durável → código consome o RFC aceito como brief.
