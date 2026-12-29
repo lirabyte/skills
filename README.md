@@ -15,6 +15,9 @@ Padrões e inspiração adaptados de [mattpocock/skills](https://github.com/matt
 | [simplify](skills/simplify/SKILL.md) | Simplifica código preservando comportamento exato — reduz aninhamento, mistura de abstrações, violações de CQS, nomes vagos e *slop*, validando cada passo com os testes existentes. | Automática (model-invoked) |
 | [codebase-design](skills/codebase-design/SKILL.md) | Identifica atrito arquitetural e propõe aprofundamento de módulos (*deep modules*, *seams*, *deletion test*) respeitando ADRs existentes e integrando com `grill-me` e `rfc`. | Automática (model-invoked) |
 | [reflect](skills/reflect/SKILL.md) | Revisa sessões e fricções repetidas para sugerir a menor melhoria útil (`AGENTS.md`, ajuste em skill, nova skill ou nada). Conservadora e baseada em evidência. | Manual (`/reflect`) |
+| [fact-check](skills/fact-check/SKILL.md) | Verificação factual adversarial de artigos e textos técnicos em 2 passadas contra fontes primárias, preservando opiniões do autor e travando em *deal breakers*. | Automática (model-invoked) |
+| [humanizer](skills/humanizer/SKILL.md) | Remove padrões estruturais de texto gerado por IA (*not-X-but-Y*, aberturas encenadas, tríades, inflação) preservando voz, fatos, código e links. | Automática (model-invoked) |
+| [article-finish](skills/article-finish/SKILL.md) | Acabamento final de artigos após `fact-check` e `humanizer`: teto de 4 frases por parágrafo, números arredondados na prosa, `grep` de vícios de voz e parada no Human Gate. | Automática (model-invoked) |
 
 ## Instruções Globais, Subagentes e Templates
 
