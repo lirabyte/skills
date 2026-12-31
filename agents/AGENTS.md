@@ -12,6 +12,12 @@ Instruções pessoais globais válidas em todos os projetos. Regras específicas
 - Para detalhes de **porta de 2 vias** (estrutura interna fácil de refatorar), decida de forma limpa seguindo as convenções do repositório.
 - Em caso de ambiguidade real em requisito crítico, pergunte em vez de assumir.
 
+## Roteamento por Porte (Automático)
+Antes de iniciar uma tarefa de código, classifique o porte pelo **custo de errar** (não por linhas), anuncie em 1 linha e siga o fluxo correspondente (salvo override do usuário):
+- **Pequeno** *(1–2 arquivos, reversível, sem contrato/schema/segurança)*: `tdd` (regressão) → código → gate local.
+- **Médio** *(1 módulo, 1 decisão relevante ou edge cases, sem migração)*: `grill-me` curto → `tdd` → `simplify` → `code-review`.
+- **Grande** *(cruza módulos, contrato público, schema/migração, auth/segurança ou multi-fase)*: `grill-me` → `rfc`/ADR → fases com `tdd` + `simplify` → `code-review` → Human Gate.
+
 ## Qualidade de Código (Anti-Slop)
 - Mantenha escopo estrito: sem *drive-by refactors*, sem código morto, sem abstrações especulativas e sem `TODO`/`FIXME` substituindo trabalho inacabado.
 - Separe lógica de domínio de I/O e glue de framework; respeite separação comando–consulta (funções de leitura não mutam estado).
