@@ -33,9 +33,9 @@ Teste de ouro: *"Alguém novo no projeto entenderia isso mais rápido que o orig
 - Código morto, wrappers *pass-through* sem ganho real, ou duplicação de regra de domínio.
 
 ## Processo
-1. **Entender primeiro:** responsabilidade, quem chama, edge cases, testes existentes.
-2. **Aplicar incrementalmente:** uma simplificação por vez → rodar testes focados → manter apenas se comportamento e legibilidade melhoraram.
-3. **Não sobre-simplificar:** não remova nomes com significado semântico nem abstrações que sustentam testabilidade real.
+1. **Entender e garantir rede de segurança:** responsabilidade, quem chama, edge cases e testes existentes. Se o trecho não tiver cobertura de teste, crie primeiro um teste de caracterização/regressão (ou pare e avise) antes de refatorar.
+2. **Aplicar incrementalmente:** uma simplificação por vez → rodar testes focados → manter apenas se comportamento e legibilidade melhoraram. Se quebrar testes inesperadamente, reverta em vez de remendar.
+3. **Respeitar idiomas e não sobre-simplificar:** prefira funções simples e fluxo explícito a macros/metaprogramação mágica; não remova nomes com significado semântico nem abstrações que sustentam testabilidade real.
 4. **Verificar (Fresh Evidence):** rode testes + lint/build na árvore final; todos os testes existentes devem passar **sem modificação**.
 
 ## Saída
