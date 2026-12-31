@@ -16,8 +16,9 @@ Transforma ideias brutas, tópicos soltos ou rascunhos corridos em prosa técnic
 - **Conectivos conversacionais:** use pontes naturais de conversa quando fizer sentido (*"A questão é que..."*, *"O ponto real é que..."*, *"Inclusive..."*, *"Em geral..."*, *"No meio disso..."*).
 - **Vocabulário cotidiano:** prefira expressões que o autor diria em voz alta (*"aliviar meu lado"*, *"bater cabeça"*, *"dava pro gasto"*) no lugar de linguagem de redação ou corporativês.
 - **Autoironia leve:** preserve humor e autocrítica quando vierem do autor; nunca force piadas que ele não trouxe.
-- **Zero travessão (`—` / `–`) no meio de frases:** para apartes e comentários paralelos, use vírgulas ou parênteses `(assim)`.
-- **Markdown/GFM canônico:** use alertas GitHub (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`) com linha em branco antes do bloco, cercas `mermaid` e código com `title="..."`. Nunca use componentes JSX customizados.
+- **Pergunta direta para abrir assunto:** quando fizer sentido, puxe seções ou transições com uma pergunta curta respondida logo em seguida (*"Onde estavam os gargalos?"*, *"Por que não segui com X?"*) em vez de introduções cerimoniais.
+- **Conversa com `você` + parênteses (zero travessão `—` / `–`):** fale direto com o leitor e use vírgulas ou parênteses `(assim)` para apartes, definições rápidas ou comentários laterais.
+- **Markdown/GFM canônico e alertas reflexivos:** use alertas GitHub (`> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]`, `> [!CAUTION]`) com linha em branco antes do bloco (tanto para notas técnicas quanto para pausas reflexivas fora do fio principal), além de cercas `mermaid` e código com `title="..."`. Nunca use componentes JSX customizados.
 
 ## Regras duras (invariantes)
 
